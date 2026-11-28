@@ -397,7 +397,7 @@ export const settingsMetadata = {
 		default: true,
 	},
 
-	// Plumb's five filters (plumb/filters.json in github.com/plumb-node/plumb) and two Knots options
+	// Plumb's six filters (plumb/filters.json in github.com/plumb-node/plumb) and two Knots options
 	// since 29.4.3: -rejectdeadbranches (knots#400), a Plumb filter until plumb8, and -rejectbpub
 	// (knots#463). Each is on by default and its key is the bitcoind option name, since the config
 	// writer uses the key.
@@ -469,6 +469,16 @@ export const settingsMetadata = {
 		bitcoinLabel: 'rejectunverifiedwitness',
 		description:
 			'Counts the bytes of P2WSH, P2SH-P2WSH and tapscript witness items that no verified signature check used, beyond 42 per input, as data carrier bytes.',
+		default: true,
+	},
+
+	rejectunprovenkeys: {
+		tab: 'policy',
+		kind: 'toggle',
+		label: 'Reject unproven keys',
+		bitcoinLabel: 'rejectunprovenkeys',
+		description:
+			"Adds up the multisig keys each input's script leaves unproven beyond 7, and counts those past 16 in a transaction as data carrier bytes, 33 per key.",
 		default: true,
 	},
 
