@@ -20,8 +20,8 @@
 FROM --platform=$BUILDPLATFORM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc AS plumb
 ARG TARGETARCH
 # One Plumb release. Change these two together, and the version in libs/settings/settings.meta.ts.
-ARG PLUMB_VERSION=29.5.1.knots20260508.plumb17
-ARG PLUMB_SHA256SUMS=390be3fa530fe666b6793bc855d1e65cc1d880978aebc710ccb8beb3b04ad9ec
+ARG PLUMB_VERSION=29.5.1.knots20260508.plumb18
+ARG PLUMB_SHA256SUMS=6177b3ccf93d639d237483a313c7fb03169d55be9786accf8f9a81ce66f1b19d
 ENV PLUMB_SIGNER=89F0E41D72CE523F4AA1CDB692CDFFB7C40CD1BA
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
  && rm -rf /var/lib/apt/lists/*
@@ -80,16 +80,16 @@ WORKDIR /repo/apps/backend
 VOLUME /data
 
 # bitcoind binaries
-RUN mkdir -p /opt/bitcoind/v29.5.1.knots20260508.plumb17
-COPY --from=plumb /out/bitcoind    /opt/bitcoind/v29.5.1.knots20260508.plumb17/bitcoind
-COPY --from=plumb /out/bitcoin-cli /opt/bitcoind/v29.5.1.knots20260508.plumb17/bitcoin-cli
+RUN mkdir -p /opt/bitcoind/v29.5.1.knots20260508.plumb18
+COPY --from=plumb /out/bitcoind    /opt/bitcoind/v29.5.1.knots20260508.plumb18/bitcoind
+COPY --from=plumb /out/bitcoin-cli /opt/bitcoind/v29.5.1.knots20260508.plumb18/bitcoin-cli
 
 # Give 1000:1000 write permisions to /opt/bitcoind (just directory) so we can flip the symbolic link while the container runs as 1000:1000
 RUN chown 1000:1000 /opt/bitcoind
 
 # Symbolic link for default bitcoind binary
 # By default we point to the Plumb release
-RUN ln -sfn /opt/bitcoind/v29.5.1.knots20260508.plumb17 /opt/bitcoind/current
+RUN ln -sfn /opt/bitcoind/v29.5.1.knots20260508.plumb18 /opt/bitcoind/current
 RUN ln -sfn /opt/bitcoind/current/bitcoind    /usr/local/bin/bitcoind
 RUN ln -sfn /opt/bitcoind/current/bitcoin-cli /usr/local/bin/bitcoin-cli
 
@@ -139,16 +139,16 @@ COPY --from=app-builder /repo/libs/settings/dist ./libs/settings/dist
 COPY --from=app-builder /repo/libs/shared-types/dist ./libs/shared-types/dist
 
 # bitcoind binaries
-RUN mkdir -p /opt/bitcoind/v29.5.1.knots20260508.plumb17
-COPY --from=plumb /out/bitcoind    /opt/bitcoind/v29.5.1.knots20260508.plumb17/bitcoind
-COPY --from=plumb /out/bitcoin-cli /opt/bitcoind/v29.5.1.knots20260508.plumb17/bitcoin-cli
+RUN mkdir -p /opt/bitcoind/v29.5.1.knots20260508.plumb18
+COPY --from=plumb /out/bitcoind    /opt/bitcoind/v29.5.1.knots20260508.plumb18/bitcoind
+COPY --from=plumb /out/bitcoin-cli /opt/bitcoind/v29.5.1.knots20260508.plumb18/bitcoin-cli
 
 # Give 1000:1000 write permisions to /opt/bitcoind (just directory) so we can flip the symbolic link while the container runs as 1000:1000
 RUN chown 1000:1000 /opt/bitcoind
 
 # Symbolic link for default bitcoind binary
 # By default we point to the Plumb release
-RUN ln -sfn /opt/bitcoind/v29.5.1.knots20260508.plumb17 /opt/bitcoind/current
+RUN ln -sfn /opt/bitcoind/v29.5.1.knots20260508.plumb18 /opt/bitcoind/current
 RUN ln -sfn /opt/bitcoind/current/bitcoind    /usr/local/bin/bitcoind
 RUN ln -sfn /opt/bitcoind/current/bitcoin-cli /usr/local/bin/bitcoin-cli
 
